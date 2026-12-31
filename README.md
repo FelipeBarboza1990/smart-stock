@@ -62,9 +62,13 @@ prateleira já está vazia. O resultado é ruptura nos itens que mais vendem e d
 |---|---|
 | ![Estoque](docs/img/estoque.png) | ![Alertas](docs/img/alertas-abc.png) |
 
-| Login com acesso de demonstração | Celular | API (Swagger) |
-|---|---|---|
-| ![Login](docs/img/login.png) | ![Celular](docs/img/mobile.png) | ![Swagger](docs/img/swagger.png) |
+| Login com acesso de demonstração | Servidor acordando (cold start do Render, observado na demo) |
+|---|---|
+| ![Login](docs/img/login.png) | ![Cold start](docs/img/cold-start.png) |
+
+| Celular | API (Swagger) |
+|---|---|
+| ![Celular](docs/img/mobile.png) | ![Swagger](docs/img/swagger.png) |
 
 ## Arquitetura
 
