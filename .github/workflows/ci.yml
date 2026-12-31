@@ -15,7 +15,7 @@ concurrency:
 
 env:
   # API publicada no Render; o build do GitHub Pages aponta para ela.
-  VITE_API_URL: https://smart-stock-api.onrender.com
+  VITE_API_URL: https://smart-stock-api-eok2.onrender.com
 
 jobs:
   backend-lint:

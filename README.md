@@ -16,7 +16,7 @@ previsão de demanda por produto, estoque de segurança, ponto de pedido e gera�
 
 **🔗 Demo online:** <https://felipebarboza1990.github.io/smart-stock/> · usuários `admin` (administrador) e
 `operador`, senha `demo1234` (a tela de login mostra e preenche) ·
-[API (Swagger)](https://smart-stock-api.onrender.com/docs)
+[API (Swagger)](https://smart-stock-api-eok2.onrender.com/docs)
 
 A API roda no plano gratuito do Render, que hiberna sem uso: **o primeiro acesso pode levar cerca de 50 segundos**
 (a tela avisa "Acordando o servidor…"). O banco da demo é recriado a cada reinício, então pode testar à vontade.
