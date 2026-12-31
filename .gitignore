@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.db
+*.db-journal
+backend/_scratch/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Segredos
+.env
+.env.local

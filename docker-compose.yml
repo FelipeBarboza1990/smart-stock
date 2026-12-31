@@ -1,0 +1,43 @@
+# Ambiente completo local: PostgreSQL 16 + API + front-end, já com dados de demonstração.
+#   docker compose up --build
+#   front-end: http://localhost:8080   API (Swagger): http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smartstock
+      POSTGRES_PASSWORD: smartstock-local-only
+      POSTGRES_DB: smart_stock
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartstock -d smart_stock"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://smartstock:smartstock-local-only@db:5432/smart_stock
+      SECRET_KEY: ${SECRET_KEY:-local-docker-secret-change-me-0123456789abcdef}
+      DEMO_MODE: "true"
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo1234}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

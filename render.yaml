@@ -1,0 +1,26 @@
+# Blueprint do Render (plano gratuito): só a API. O front-end fica no GitHub Pages.
+# Demo pública com SQLite efêmero: a cada deploy/reinício o banco é recriado com 12 meses de dados fictícios.
+# Para dados persistentes, defina DATABASE_URL com um PostgreSQL (ex.: Neon ou Render Postgres).
+services:
+  - type: web
+    name: smart-stock-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh scripts/start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_PASSWORD
+        value: demo1234
+      - key: DATABASE_URL
+        value: sqlite:///./smart_stock.db
+      - key: CORS_ORIGINS
+        value: https://felipebarboza1990.github.io,http://localhost:5173,http://127.0.0.1:5173
